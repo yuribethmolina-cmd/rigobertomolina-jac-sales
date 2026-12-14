@@ -8,6 +8,8 @@
 
 import type { SourceStatus } from "./financingPlans";
 import { slugify } from "@/lib/modelLinks";
+import pioneroCombustibleFoto from "@/assets/pionero-transporte-combustible.jpg.asset.json";
+import bufaloCombustibleFoto from "@/assets/bufalo-transporte-combustible.jpg.asset.json";
 
 export type VehicleCategory =
   | "SUV"
@@ -522,6 +524,24 @@ export const vehicles: Vehicle[] = [
     category: "CAMIONES",
     image: "https://jacvenezuela.com/wp-content/uploads/2026/11/BANNER-JAC-MOTORS-5-1024x427.webp",
     sourceStatus: "VERIFIED_05_NOV",
+  },
+  {
+    id: "pionero-transporte-combustible",
+    canonicalName: "Pionero Transporte de Combustible",
+    displayName: "Pionero Transporte de Combustible",
+    aliases: ["Pionero Transporte de Combustible","Pionero Combustible"],
+    category: "CAMIONES",
+    image: pioneroCombustibleFoto.url,
+    sourceStatus: "VERIFIED_12_DEC",
+  },
+  {
+    id: "bufalo-transporte-combustible",
+    canonicalName: "Búfalo Transporte de Combustible",
+    displayName: "Búfalo Transporte de Combustible",
+    aliases: ["Búfalo Transporte de Combustible","Bufalo Transporte de Combustible","Búfalo Combustible"],
+    category: "CAMIONES",
+    image: bufaloCombustibleFoto.url,
+    sourceStatus: "VERIFIED_12_DEC",
   },
   {
     id: "pionero-ferretero-4x4",

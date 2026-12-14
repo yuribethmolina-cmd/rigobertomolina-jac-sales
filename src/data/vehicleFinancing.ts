@@ -31,7 +31,7 @@ const PAGO_FACIL_SIGNATURE = 999.9;
 const CATALOGO_PF_05_NOV = "PAGO FÁCIL — 05 DE NOVIEMBRE";
 const PAGO_FACIL_SIGNATURE_NOV = 999.99;
 
-const CATALOGO_CD_25_SEP = "COMPRA DIRECTA — 05 DE NOVIEMBRE";
+const CATALOGO_CD_25_SEP = "COMPRA DIRECTA — 12 DE DICIEMBRE";
 
 const PROMO_DE_UNA = "PROMOCIÓN LLÉVATELO DE UNA — 08 DE SEPTIEMBRE";
 
@@ -219,83 +219,86 @@ const buildPagoFacilSchedule = (q: { cuota: number; preEntrega: number }): Payme
   { type: "PRE_DELIVERY", count: 1, amount: q.preEntrega, label: "Pago previo a la entrega" },
 ];
 
-/* ── COMPRA DIRECTA — catálogo del 05 de noviembre ──
+/* ── COMPRA DIRECTA — catálogo del 12 de diciembre ──
    Estructura: US$ 999,99 a la firma + 5 cuotas mensuales y consecutivas +
    1 pago previo a la entrega. Cuota y pago previo copiados tal cual del PDF
-   (en algunos modelos difieren por céntimos). 72 configuraciones. */
+   (en algunos modelos difieren por céntimos). 75 configuraciones. */
 const compraDirectaSep: { vehicleId: string; cuota: number; preEntrega: number }[] = [
-  { vehicleId: "arena-sport-manual", cuota: 2846.60, preEntrega: 2846.60 }, // pág. 2
-  { vehicleId: "arena-sport-automatico", cuota: 3103.89, preEntrega: 3103.88 }, // pág. 4
-  { vehicleId: "nevado-pro", cuota: 4467.28, preEntrega: 4467.28 }, // pág. 6
-  { vehicleId: "arena-pro", cuota: 3410.55, preEntrega: 3410.55 }, // pág. 8
-  { vehicleId: "titanio", cuota: 7598.02, preEntrega: 7598.01 }, // pág. 10
-  { vehicleId: "nevado-manual", cuota: 3792.82, preEntrega: 3792.82 }, // pág. 12
-  { vehicleId: "tepuy-pro", cuota: 5253.96, preEntrega: 5253.96 }, // pág. 14
-  { vehicleId: "savanna", cuota: 5601.65, preEntrega: 5601.64 }, // pág. 16
-  { vehicleId: "rf8", cuota: 8677.26, preEntrega: 8677.26 }, // pág. 18
-  { vehicleId: "gx7", cuota: 5084.66, preEntrega: 5084.65 }, // pág. 20
-  { vehicleId: "t5-la-venezolana-4x2-diesel-2-8l", cuota: 3894.88, preEntrega: 3894.87 }, // pág. 22
-  { vehicleId: "la-venezolana-a-gasolina-4x2", cuota: 4012.52, preEntrega: 4012.52 }, // pág. 24
-  { vehicleId: "la-venezolana-pa-l-campo-4x2-gasolina", cuota: 4590.68, preEntrega: 4590.68 }, // pág. 26
-  { vehicleId: "la-venezolana-a-diesel-4x2", cuota: 3857.15, preEntrega: 3857.15 }, // pág. 28
-  { vehicleId: "la-venezolana-pa-l-campo-4x2-diesel", cuota: 4426.49, preEntrega: 4426.49 }, // pág. 30
-  { vehicleId: "la-venezolana-a-diesel-4x4", cuota: 4294.84, preEntrega: 4294.84 }, // pág. 32
-  { vehicleId: "la-venezolana-pa-l-campo-4x4-diesel", cuota: 4864.75, preEntrega: 4864.74 }, // pág. 34
-  { vehicleId: "la-venezolana-pro-4x4", cuota: 5095.25, preEntrega: 5095.25 }, // pág. 36
-  { vehicleId: "la-venezolana-pro-4x4-pa-l-campo", cuota: 5601.53, preEntrega: 5601.53 }, // pág. 38
-  { vehicleId: "limited", cuota: 6232.57, preEntrega: 6232.56 }, // pág. 40
-  { vehicleId: "aventura-a-gasolina", cuota: 6236.95, preEntrega: 6236.94 }, // pág. 42
-  { vehicleId: "aventura-pro-a-gasolina", cuota: 7726.05, preEntrega: 7726.04 }, // pág. 44
-  { vehicleId: "x100-ferretero", cuota: 2872.22, preEntrega: 2872.22 }, // pág. 46
-  { vehicleId: "urban-chasis-largo-3-ton", cuota: 3841.92, preEntrega: 3841.92 }, // pág. 48
-  { vehicleId: "urban-3-ton", cuota: 4142.61, preEntrega: 4142.60 }, // pág. 50
-  { vehicleId: "pionero-chasis-5-ton", cuota: 4942.93, preEntrega: 4942.93 }, // pág. 52
-  { vehicleId: "pionero-ferretero-5-ton", cuota: 5422.44, preEntrega: 5422.44 }, // pág. 54
-  { vehicleId: "pionero-ferretero-4x4", cuota: 6831.92, preEntrega: 6831.92 }, // pág. 56
-  { vehicleId: "c-3500-ferretero-4x4", cuota: 5587.73, preEntrega: 5587.72 }, // pág. 58
-  { vehicleId: "doble-cabina-ferretero", cuota: 4605.97, preEntrega: 4605.97 }, // pág. 60
-  { vehicleId: "6t-chasis", cuota: 5561.49, preEntrega: 5561.48 }, // pág. 62
-  { vehicleId: "6t-ferretero", cuota: 6013.14, preEntrega: 6013.14 }, // pág. 64
-  { vehicleId: "bufalo-12-ton", cuota: 8754.74, preEntrega: 8754.74 }, // pág. 66
-  { vehicleId: "bufalo-xl", cuota: 9214.41, preEntrega: 9214.41 }, // pág. 68
-  { vehicleId: "leyenda-20-ton", cuota: 12429.73, preEntrega: 12429.73 }, // pág. 70
-  { vehicleId: "leyenda-380-hp", cuota: 13563.47, preEntrega: 13563.47 }, // pág. 72
-  { vehicleId: "minero-20m3", cuota: 15744.47, preEntrega: 15744.47 }, // pág. 74
-  { vehicleId: "minero-28m3", cuota: 20157.06, preEntrega: 20157.05 }, // pág. 76
-  { vehicleId: "minero-14m3", cuota: 11598.19, preEntrega: 11598.19 }, // pág. 78
-  { vehicleId: "cavalino", cuota: 8553.13, preEntrega: 8553.13 }, // pág. 80
-  { vehicleId: "bachaco-400-hp", cuota: 12075.81, preEntrega: 12075.80 }, // pág. 82
-  { vehicleId: "chuto-4251-430-hp", cuota: 13789.02, preEntrega: 13789.02 }, // pág. 84
-  { vehicleId: "sunray-v4-pasajeros", cuota: 6345.74, preEntrega: 6345.74 }, // pág. 86
-  { vehicleId: "sunray-v4-carga", cuota: 5910.65, preEntrega: 5910.64 }, // pág. 88
-  { vehicleId: "sunray-v6-pasajeros", cuota: 6787.69, preEntrega: 6787.68 }, // pág. 90
-  { vehicleId: "sunray-v6-carga", cuota: 6446.35, preEntrega: 6446.35 }, // pág. 92
-  { vehicleId: "sunray-v6-motorhome", cuota: 15866.02, preEntrega: 15866.02 }, // pág. 94
-  { vehicleId: "sunray-v6-van-escolar", cuota: 7750.93, preEntrega: 7750.92 }, // pág. 96
-  { vehicleId: "sunray-v4-ambulancia", cuota: 8351.39, preEntrega: 8351.39 }, // pág. 98
-  { vehicleId: "autobus-28-6-1-puestos", cuota: 11851.77, preEntrega: 11851.77 }, // pág. 100
-  { vehicleId: "compactador-5-ton", cuota: 10282.35, preEntrega: 10282.34 }, // pág. 102
-  { vehicleId: "compactador-10m3", cuota: 14477.82, preEntrega: 14477.82 }, // pág. 104
-  { vehicleId: "x100-cava-seca", cuota: 3378.52, preEntrega: 3378.52 }, // pág. 106
-  { vehicleId: "x100-cava-de-conservacion", cuota: 3628.90, preEntrega: 3628.89 }, // pág. 108
-  { vehicleId: "urban-cava-seca", cuota: 4656.35, preEntrega: 4656.35 }, // pág. 110
-  { vehicleId: "urban-cava-de-conservacion", cuota: 4918.91, preEntrega: 4918.91 }, // pág. 112
-  { vehicleId: "urban-cava-refrigerada", cuota: 6153.20, preEntrega: 6153.19 }, // pág. 114
-  { vehicleId: "pionero-transporte-pollito-bebe", cuota: 10249.97, preEntrega: 10249.97 }, // pág. 116
-  { vehicleId: "6t-cava-seca", cuota: 6658.27, preEntrega: 6658.27 }, // pág. 118
-  { vehicleId: "6t-cava-de-conservacion", cuota: 7398.17, preEntrega: 7398.17 }, // pág. 120
-  { vehicleId: "6t-cava-refrigerada", cuota: 9130.22, preEntrega: 9130.21 }, // pág. 122
-  { vehicleId: "bufalo-cava-seca", cuota: 10534.53, preEntrega: 10534.53 }, // pág. 124
-  { vehicleId: "bufalo-cava-de-conservacion", cuota: 11296.59, preEntrega: 11296.58 }, // pág. 126
-  { vehicleId: "bufalo-cava-refrigerada", cuota: 13519.51, preEntrega: 13519.51 }, // pág. 128
-  { vehicleId: "bufalo-brazo-hidraulico", cuota: 17260.18, preEntrega: 17260.18 }, // pág. 130
-  { vehicleId: "bufalo-transporte-pollito-bebe", cuota: 17673.61, preEntrega: 17673.61 }, // pág. 132
-  { vehicleId: "leyenda-cava-seca", cuota: 14941.63, preEntrega: 14941.63 }, // pág. 134
-  { vehicleId: "leyenda-cava-refrigerada", cuota: 17969.35, preEntrega: 17969.35 }, // pág. 136
-  { vehicleId: "leyenda-brazo-hidraulico", cuota: 23704.07, preEntrega: 23704.07 }, // pág. 138
-  { vehicleId: "doble-cabina-brazo-elevador-20m", cuota: 11552.02, preEntrega: 11552.02 }, // pág. 140
-  { vehicleId: "volkan-mezclador-9m3", cuota: 19395.35, preEntrega: 19395.34 }, // pág. 142
-  { vehicleId: "contenedor-refrigerado-40-pies", cuota: 21436.37, preEntrega: 21436.36 }, // pág. 144
+  { vehicleId: "arena-sport-manual", cuota: 2943.13, preEntrega: 2943.13 }, // pág. 2
+  { vehicleId: "arena-sport-automatico", cuota: 3200.68, preEntrega: 3200.67 }, // pág. 4
+  { vehicleId: "arena-pro", cuota: 3508.49, preEntrega: 3508.49 }, // pág. 6
+  { vehicleId: "nevado-manual", cuota: 3912.83, preEntrega: 3912.82 }, // pág. 8
+  { vehicleId: "nevado-pro", cuota: 4507.22, preEntrega: 4507.22 }, // pág. 10
+  { vehicleId: "tepuy-pro", cuota: 5350.59, preEntrega: 5350.58 }, // pág. 12
+  { vehicleId: "savanna", cuota: 5698.29, preEntrega: 5698.29 }, // pág. 14
+  { vehicleId: "titanio", cuota: 7599.72, preEntrega: 7599.72 }, // pág. 16
+  { vehicleId: "gx7", cuota: 5107.38, preEntrega: 5107.37 }, // pág. 18
+  { vehicleId: "rf8", cuota: 8621.94, preEntrega: 8621.93 }, // pág. 20
+  { vehicleId: "t5-la-venezolana-4x2-diesel-2-8l", cuota: 3998.28, preEntrega: 3998.28 }, // pág. 22
+  { vehicleId: "la-venezolana-a-gasolina-4x2", cuota: 4117.99, preEntrega: 4117.99 }, // pág. 24
+  { vehicleId: "la-venezolana-pa-l-campo-4x2-gasolina", cuota: 4694.16, preEntrega: 4694.15 }, // pág. 26
+  { vehicleId: "la-venezolana-a-diesel-4x2", cuota: 3978.18, preEntrega: 3978.18 }, // pág. 28
+  { vehicleId: "la-venezolana-pa-l-campo-4x2-diesel", cuota: 4529.27, preEntrega: 4529.27 }, // pág. 30
+  { vehicleId: "la-venezolana-a-diesel-4x4", cuota: 4419.99, preEntrega: 4419.98 }, // pág. 32
+  { vehicleId: "la-venezolana-pa-l-campo-4x4-diesel", cuota: 4965.15, preEntrega: 4965.14 }, // pág. 34
+  { vehicleId: "la-venezolana-pro-4x4", cuota: 5110.91, preEntrega: 5110.90 }, // pág. 36
+  { vehicleId: "la-venezolana-pro-4x4-pa-l-campo", cuota: 5704.05, preEntrega: 5704.04 }, // pág. 38
+  { vehicleId: "limited", cuota: 6392.14, preEntrega: 6392.13 }, // pág. 40
+  { vehicleId: "aventura-a-gasolina", cuota: 6339.55, preEntrega: 6339.54 }, // pág. 42
+  { vehicleId: "aventura-pro-a-gasolina", cuota: 8875.70, preEntrega: 8875.69 }, // pág. 44
+  { vehicleId: "x100-ferretero", cuota: 2975.33, preEntrega: 2975.32 }, // pág. 46
+  { vehicleId: "urban-chasis-largo-3-ton", cuota: 3888.91, preEntrega: 3888.90 }, // pág. 48
+  { vehicleId: "urban-3-ton", cuota: 4131.31, preEntrega: 4131.31 }, // pág. 50
+  { vehicleId: "c-3500-ferretero-4x4", cuota: 5599.15, preEntrega: 5599.15 }, // pág. 52
+  { vehicleId: "doble-cabina-ferretero", cuota: 4606.85, preEntrega: 4606.84 }, // pág. 54
+  { vehicleId: "pionero-chasis-5-ton", cuota: 5502.27, preEntrega: 5502.27 }, // pág. 56
+  { vehicleId: "pionero-ferretero-5-ton", cuota: 5719.97, preEntrega: 5719.96 }, // pág. 58
+  { vehicleId: "pionero-ferretero-4x4", cuota: 6709.53, preEntrega: 6709.52 }, // pág. 60
+  { vehicleId: "6t-chasis", cuota: 5579.47, preEntrega: 5579.47 }, // pág. 62
+  { vehicleId: "6t-ferretero", cuota: 5797.29, preEntrega: 5797.28 }, // pág. 64
+  { vehicleId: "bufalo-12-ton", cuota: 8660.44, preEntrega: 8660.43 }, // pág. 66
+  { vehicleId: "bufalo-xl", cuota: 9243.72, preEntrega: 9243.71 }, // pág. 68
+  { vehicleId: "leyenda-20-ton", cuota: 12389.88, preEntrega: 12389.88 }, // pág. 70
+  { vehicleId: "leyenda-380-hp", cuota: 13506.79, preEntrega: 13506.79 }, // pág. 72
+  { vehicleId: "minero-14m3", cuota: 11550.31, preEntrega: 11550.31 }, // pág. 74
+  { vehicleId: "minero-20m3", cuota: 15795.35, preEntrega: 15795.34 }, // pág. 76
+  { vehicleId: "minero-28m3", cuota: 19928.10, preEntrega: 19928.10 }, // pág. 78
+  { vehicleId: "cavalino", cuota: 8584.91, preEntrega: 8584.91 }, // pág. 80
+  { vehicleId: "bachaco-400-hp", cuota: 12076.45, preEntrega: 12076.44 }, // pág. 82
+  { vehicleId: "chuto-4251-430-hp", cuota: 13929.43, preEntrega: 13929.42 }, // pág. 84
+  { vehicleId: "sunray-v4-pasajeros", cuota: 6384.32, preEntrega: 6384.32 }, // pág. 86
+  { vehicleId: "sunray-v4-carga", cuota: 5947.05, preEntrega: 5947.05 }, // pág. 88
+  { vehicleId: "sunray-v6-pasajeros", cuota: 6766.08, preEntrega: 6766.08 }, // pág. 90
+  { vehicleId: "sunray-v6-carga", cuota: 6424.03, preEntrega: 6424.03 }, // pág. 92
+  { vehicleId: "sunray-v6-motorhome", cuota: 16053.59, preEntrega: 16053.59 }, // pág. 94
+  { vehicleId: "sunray-v6-van-escolar", cuota: 7702.53, preEntrega: 7702.53 }, // pág. 96
+  { vehicleId: "sunray-v4-ambulancia", cuota: 8248.75, preEntrega: 8248.75 }, // pág. 98
+  { vehicleId: "autobus-28-6-1-puestos", cuota: 11800.54, preEntrega: 11800.53 }, // pág. 100
+  { vehicleId: "compactador-5-ton", cuota: 10107.73, preEntrega: 10107.73 }, // pág. 102
+  { vehicleId: "compactador-10m3", cuota: 14139.95, preEntrega: 14139.95 }, // pág. 104
+  { vehicleId: "x100-cava-seca", cuota: 3458.46, preEntrega: 3458.45 }, // pág. 106
+  { vehicleId: "x100-cava-de-conservacion", cuota: 3797.08, preEntrega: 3797.08 }, // pág. 108
+  { vehicleId: "urban-cava-seca", cuota: 4667.19, preEntrega: 4667.18 }, // pág. 110
+  { vehicleId: "urban-cava-de-conservacion", cuota: 5043.06, preEntrega: 5043.05 }, // pág. 112
+  { vehicleId: "urban-cava-refrigerada", cuota: 6253.70, preEntrega: 6253.70 }, // pág. 114
+  { vehicleId: "pionero-transporte-pollito-bebe", cuota: 11094.45, preEntrega: 11094.44 }, // pág. 116
+  { vehicleId: "pionero-transporte-combustible", cuota: 7689.68, preEntrega: 7689.68 }, // pág. 118
+  { vehicleId: "6t-cava-seca", cuota: 6694.03, preEntrega: 6694.03 }, // pág. 120
+  { vehicleId: "6t-cava-de-conservacion", cuota: 7369.92, preEntrega: 7369.92 }, // pág. 122
+  { vehicleId: "6t-cava-refrigerada", cuota: 9231.06, preEntrega: 9231.06 }, // pág. 124
+  { vehicleId: "bufalo-cava-seca", cuota: 10319.73, preEntrega: 10319.73 }, // pág. 126
+  { vehicleId: "6t-brazo-hidraulico", cuota: 9797.50, preEntrega: 9797.49 }, // pág. 128
+  { vehicleId: "bufalo-cava-de-conservacion", cuota: 11050.26, preEntrega: 11050.25 }, // pág. 130
+  { vehicleId: "bufalo-cava-refrigerada", cuota: 13621.05, preEntrega: 13621.05 }, // pág. 132
+  { vehicleId: "bufalo-brazo-hidraulico", cuota: 17369.16, preEntrega: 17369.16 }, // pág. 134
+  { vehicleId: "bufalo-transporte-pollito-bebe", cuota: 18701.54, preEntrega: 18701.53 }, // pág. 136
+  { vehicleId: "bufalo-transporte-combustible", cuota: 12198.74, preEntrega: 12198.73 }, // pág. 138
+  { vehicleId: "leyenda-cava-seca", cuota: 14726.70, preEntrega: 14726.70 }, // pág. 140
+  { vehicleId: "leyenda-cava-refrigerada", cuota: 17923.80, preEntrega: 17923.80 }, // pág. 142
+  { vehicleId: "leyenda-brazo-hidraulico", cuota: 24407.78, preEntrega: 24407.78 }, // pág. 144
+  { vehicleId: "doble-cabina-brazo-elevador-20m", cuota: 11913.32, preEntrega: 11913.32 }, // pág. 146
+  { vehicleId: "volkan-mezclador-9m3", cuota: 18626.59, preEntrega: 18626.58 }, // pág. 148
+  { vehicleId: "contenedor-refrigerado-40-pies", cuota: 22474.56, preEntrega: 22474.55 }, // pág. 150
 ];
 
 const buildCompraDirectaSchedule = (q: { cuota: number; preEntrega: number }): PaymentStage[] => [
@@ -580,7 +583,7 @@ export const vehicleFinancing: VehicleFinancing[] = [
     vehicleId: q.vehicleId,
     planId: "compra-directa",
     currency: "USD" as const,
-    amountsSourceStatus: "VERIFIED_05_NOV" as SourceStatus,
+    amountsSourceStatus: "VERIFIED_12_DEC" as SourceStatus,
     amountsSource: CATALOGO_CD_25_SEP,
     schedule: buildCompraDirectaSchedule(q),
   })),

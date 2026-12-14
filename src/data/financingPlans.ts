@@ -16,6 +16,7 @@ export type SourceStatus =
   | "VERIFIED_28_SEP"
   | "VERIFIED_12_OCT"
   | "VERIFIED_05_NOV"
+  | "VERIFIED_12_DEC"
   | "REVIEW_NOT_VERIFIED";
 
 export type StageType =
