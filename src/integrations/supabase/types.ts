@@ -17,16 +17,17 @@ export type Database = {
       admin_audit_log: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           event: string
           id: string
           page: string | null
           user_email: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event: string
           id?: string
           page?: string | null
@@ -35,7 +36,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event?: string
           id?: string
           page?: string | null
@@ -60,6 +61,7 @@ export type Database = {
           status: string
           use_case: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           conversation_summary?: string | null
@@ -96,17 +98,18 @@ export type Database = {
         Row: {
           action: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           plan_id: string
           user_email: string | null
           user_id: string | null
           version_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           plan_id: string
           user_email?: string | null
@@ -116,7 +119,7 @@ export type Database = {
         Update: {
           action?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           plan_id?: string
           user_email?: string | null
@@ -131,7 +134,7 @@ export type Database = {
           conditions: string | null
           created_at: string
           edited_fields: string[]
-          extra: Json
+          extra: NonNullable<Json>
           id: string
           installment_amount: number | null
           installments_count: number | null
@@ -145,12 +148,13 @@ export type Database = {
           version_id: string
           version_label: string | null
         }
+        ComputedFields: never
         Insert: {
           change_type?: string
           conditions?: string | null
           created_at?: string
           edited_fields?: string[]
-          extra?: Json
+          extra?: NonNullable<Json>
           id?: string
           installment_amount?: number | null
           installments_count?: number | null
@@ -169,7 +173,7 @@ export type Database = {
           conditions?: string | null
           created_at?: string
           edited_fields?: string[]
-          extra?: Json
+          extra?: NonNullable<Json>
           id?: string
           installment_amount?: number | null
           installments_count?: number | null
@@ -208,6 +212,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           catalog_date: string
           created_at?: string
@@ -248,6 +253,7 @@ export type Database = {
           plan: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -278,6 +284,7 @@ export type Database = {
           phone: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -301,7 +308,7 @@ export type Database = {
       credit_applications: {
         Row: {
           created_at: string
-          documents: Json
+          documents: NonNullable<Json>
           email: string | null
           full_name: string
           id: string
@@ -315,9 +322,10 @@ export type Database = {
           status: string
           vehicle_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          documents?: Json
+          documents?: NonNullable<Json>
           email?: string | null
           full_name: string
           id?: string
@@ -333,7 +341,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          documents?: Json
+          documents?: NonNullable<Json>
           email?: string | null
           full_name?: string
           id?: string
@@ -359,6 +367,7 @@ export type Database = {
           source_id: string
           source_table: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -392,6 +401,7 @@ export type Database = {
           status: string
           vehicle_name: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -429,6 +439,7 @@ export type Database = {
           rating: number
           vehicle_name: string | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           created_at?: string
@@ -458,6 +469,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
